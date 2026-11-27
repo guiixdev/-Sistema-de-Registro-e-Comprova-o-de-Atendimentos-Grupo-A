@@ -1,0 +1,33 @@
+# ambiente
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editores
+.vscode/
+.idea/
+
+# dados sensíveis e volumosos
+dados/tratados/*.csv
+dados/tratados/*.xlsx
+banco/dumps/*.sql
+*.bak
+
+# nunca versionar
+*.env
+credenciais*
+
+# base do caso: proibido publicar em repositório aberto (Edital, seção 12; Nota de Proveniência)
+dados/brutos/*.xlsx
+dados/brutos/*.csv
+dados/tratados/*.txt
+dados/tratados/*.json
+componente/medicao/resultados/tmp_*
