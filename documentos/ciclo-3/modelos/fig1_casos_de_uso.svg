@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="900" viewBox="0 0 1260 900" font-family="Arial, Helvetica, sans-serif">
+<title>SIRCA — Diagrama de casos de uso</title>
+<defs><marker id="seta-aberta" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#222" stroke-width="1.4"/></marker><marker id="seta-cheia" viewBox="0 0 12 10" refX="6" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 Z" fill="#222"/></marker><marker id="seta-dados" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#222" stroke-width="1.2"/></marker></defs>
+<rect x="0" y="0" width="1260" height="900" fill="#fff"/>
+<text x="630" y="40.3" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">SIRCA — Diagrama de casos de uso</text>
+<rect x="182" y="62" width="896" height="820" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="630" y="91.2" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">SIRCA — Sistema de Registro e Comprovação de Atendimentos</text>
+<polyline points="112,223 212,235" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="112,568 212,470" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="112,568 212,690" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="112,568 512,580" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1148,568 748,580" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1148,568 1048,830" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1148,568 1048,700" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1148,568 1048,300" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1148,568 1048,385" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1148,568 1048,470" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1148,128 1048,140" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="448,235 512,235" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#seta-aberta)"/>
+<rect x="449.2" y="217.5" width="61.6" height="14.9" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="480" y="228.6" font-size="13" text-anchor="middle" fill="#222">«include»</text>
+<polyline points="405.3,258.9 554.7,306.1" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#seta-aberta)"/>
+<rect x="439.2" y="298.5" width="61.6" height="14.9" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="470" y="309.6" font-size="13" text-anchor="middle" fill="#222">«include»</text>
+<polyline points="554.7,163.9 405.3,211.1" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#seta-aberta)"/>
+<rect x="448.3" y="163.5" width="59.5" height="14.9" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="478" y="174.6" font-size="13" text-anchor="middle" fill="#222">«extend»</text>
+<polyline points="398.7,664.8 561.3,605.2" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#seta-aberta)"/>
+<rect x="437.2" y="625.5" width="61.6" height="14.9" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="468" y="636.5" font-size="13" text-anchor="middle" fill="#222">«include»</text>
+<polyline points="930,731 930,799" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#seta-aberta)"/>
+<rect x="935" y="759.5" width="61.6" height="14.9" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="938" y="770.5" font-size="13" text-anchor="start" fill="#222">«include»</text>
+<ellipse cx="330" cy="235" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="330" y="231.6">Registrar presença em</tspan><tspan x="330" y="247.6">oficina (RF-01)</tspan></text>
+<ellipse cx="630" cy="140" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="630" y="136.6">Desfazer ou refazer o</tspan><tspan x="630" y="152.6">último lançamento (RF-02)</tspan></text>
+<ellipse cx="630" cy="235" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="630" y="231.6">Recusar participante ou</tspan><tspan x="630" y="247.6">oficina inexistente (RF-07)</tspan></text>
+<ellipse cx="630" cy="330" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="630" y="326.6">Registrar quem lançou</tspan><tspan x="630" y="342.6">e quando (RF-10)</tspan></text>
+<ellipse cx="930" cy="140" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="930" y="136.6">Manter fila de atendimento</tspan><tspan x="930" y="152.6">com prioridade legal (RF-03)</tspan></text>
+<ellipse cx="930" cy="300" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="930" y="296.6">Cadastrar oficina</tspan><tspan x="930" y="312.6">(RF-14)</tspan></text>
+<ellipse cx="930" cy="385" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="930" y="381.6">Responder às dez perguntas</tspan><tspan x="930" y="397.6">de negócio (RF-08)</tspan></text>
+<ellipse cx="930" cy="470" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="930" y="466.6">Emitir resumo trimestral com</tspan><tspan x="930" y="482.6">critério de contagem (RF-09)</tspan></text>
+<ellipse cx="330" cy="470" rx="118" ry="39" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="330" y="458.6">Realizar carga inicial com</tspan><tspan x="330" y="474.6">relatório de rejeições</tspan><tspan x="330" y="490.6">(RF-12 / RNF-01)</tspan></text>
+<ellipse cx="630" cy="580" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="630" y="576.5">Localizar participante</tspan><tspan x="630" y="592.5">pelo nome (RF-05)</tspan></text>
+<ellipse cx="330" cy="690" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="330" y="686.5">Cadastrar participante</tspan><tspan x="330" y="702.5">vinculado a família (RF-13)</tspan></text>
+<ellipse cx="930" cy="700" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="930" y="696.5">Recuperar histórico de</tspan><tspan x="930" y="712.5">atendimento (RF-11)</tspan></text>
+<ellipse cx="930" cy="830" rx="118" ry="31" fill="#eef3fa" stroke="#222" stroke-width="1.4"/>
+<text font-size="13" text-anchor="middle" fill="#222"><tspan x="930" y="826.5">Localizar participante</tspan><tspan x="930" y="842.5">pelo código (RF-04)</tspan></text>
+<circle cx="88" cy="195" r="11" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<polyline points="88,206 88,239" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="68,218 108,218" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="88,239 73,267" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="88,239 103,267" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="88" y="286.2" font-size="14" text-anchor="middle" fill="#222">Educador social</text>
+<circle cx="88" cy="540" r="11" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<polyline points="88,551 88,584" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="68,563 108,563" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="88,584 73,612" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="88,584 103,612" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<text font-size="14" text-anchor="middle" fill="#222"><tspan x="88" y="631.2">Auxiliar</tspan><tspan x="88" y="648.2">administrativo</tspan></text>
+<circle cx="1172" cy="100" r="11" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<polyline points="1172,111 1172,144" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1152,123 1192,123" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1172,144 1157,172" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1172,144 1187,172" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1172" y="191.2" font-size="14" text-anchor="middle" fill="#222">Assistente social</text>
+<circle cx="1172" cy="540" r="11" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<polyline points="1172,551 1172,584" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1152,563 1192,563" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1172,584 1157,612" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1172,584 1187,612" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1172" y="631.2" font-size="14" text-anchor="middle" fill="#222">Coordenação</text>
+</svg>
