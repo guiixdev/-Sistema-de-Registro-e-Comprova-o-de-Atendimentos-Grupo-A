@@ -1,0 +1,9 @@
+ id_participante | id_oficina |       oficina        | primeira_falta | ultima_falta | faltas_seguidas
+-----------------+------------+----------------------+----------------+--------------+-----------------
+ P091            | OF12       | Panificação          | 2025-03-12     | 2025-10-15   |               3
+ P081            | OF08       | Esporte - Futsal     | 2025-05-07     | 2025-09-24   |               3
+ P114            | OF03       | Informática Básica   | 2025-06-18     | 2025-09-24   |               3
+ P111            | OF06       | Artesanato e Costura | 2025-03-21     | 2025-09-05   |               4
+ P050            | OF08       | Esporte - Futsal     | 2025-04-23     | 2025-07-02   |               3
+ P090            | OF04       | Música - Violão      | 2025-02-06     | 2025-04-24   |               3
+(6 linhas)

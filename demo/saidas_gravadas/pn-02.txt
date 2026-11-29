@@ -1,0 +1,15 @@
+ id_oficina |             oficina              | presentes | faltas | justificadas | registros | taxa_presenca_pct
+------------+----------------------------------+-----------+--------+--------------+-----------+-------------------
+ OF06       | Artesanato e Costura             |         3 |      6 |            5 |        14 |              21.4
+ OF05       | Música - Flauta Doce             |         9 |     12 |            1 |        22 |              40.9
+ OF03       | Informática Básica               |         9 |      6 |            6 |        21 |              42.9
+ OF04       | Música - Violão                  |        13 |     10 |            3 |        26 |              50.0
+ OF08       | Esporte - Futsal                 |        11 |      8 |            3 |        22 |              50.0
+ OF11       | Oficina de Leitura               |        34 |     28 |            4 |        66 |              51.5
+ OF12       | Panificação                      |        11 |      8 |            2 |        21 |              52.4
+ OF02       | Reforço Escolar - Fundamental II |        20 |     13 |            3 |        36 |              55.6
+ OF07       | Horta Comunitária                |        18 |      8 |            5 |        31 |              58.1
+ OF01       | Reforço Escolar - Fundamental I  |        14 |     10 |            0 |        24 |              58.3
+ OF09       | Dança                            |         7 |      1 |            1 |         9 |              77.8
+ OF10       | Convivência para Idosos          |        26 |      5 |            1 |        32 |              81.3
+(12 linhas)

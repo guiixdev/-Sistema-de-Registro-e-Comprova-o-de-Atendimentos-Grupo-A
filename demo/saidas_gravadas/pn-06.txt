@@ -1,0 +1,4 @@
+ id_oficina | oficina | vagas | participantes_no_periodo | ocupacao_pct
+------------+---------+-------+--------------------------+--------------
+ OF09       | Dança   |    22 |                        9 |         40.9
+(1 linha)

@@ -1,0 +1,29 @@
+T1 - RF-07
+ERROR:  insert or update on table "frequencia" violates foreign key constraint "fk_frequencia_participante"
+DETAIL:  Key (id_participante)=(P999) is not present in table "participante".
+
+T2 - RF-07
+ERROR:  insert or update on table "frequencia" violates foreign key constraint "fk_frequencia_oficina"
+DETAIL:  Key (id_oficina)=(OF13) is not present in table "oficina".
+
+T3 - RN-01
+ERROR:  new row for relation "frequencia" violates check constraint "ck_frequencia_presenca"
+DETAIL:  Failing row contains (1794, P002, OF01, 2025-10-06, x, PR01, 2026-11-26 22:38:25.557, lancamento).
+
+T4 - RN-03
+ERROR:  duplicate key value violates unique constraint "uq_frequencia_participante_oficina_data"
+DETAIL:  Key (id_participante, id_oficina, data_encontro)=(P021, OF10, 2025-04-10) already exists.
+
+T5 - RN-04
+ERROR:  RN-04: participante P002 desligado em 2025-11-01, nao recebe frequencia em 2025-11-03
+
+T6 - RF-10
+ERROR:  new row for relation "frequencia" violates check constraint "ck_frequencia_quem_lancou"
+DETAIL:  Failing row contains (1797, P002, OF01, 2025-10-06, presente, null, 2026-11-26 22:38:25.559, lancamento).
+
+T7 - RN-02
+ERROR:  null value in column "id_familia" of relation "participante" violates not-null constraint
+DETAIL:  Failing row contains (P300, Teste Sem Familia, null, null, null, null, null, ativo, null).
+
+T8 - controle
+INSERT 0 1   -- lançamento correto aceito (desfeito com ROLLBACK)

@@ -1,0 +1,16 @@
+         bairro         | familias_ativas
+------------------------+-----------------
+ Vila Rica              |              14
+ Setor Aeroporto        |              11
+ Jardim Primavera       |              10
+ Jardim Bela Vista      |               9
+ Setor Sul              |               9
+ Setor Industrial       |               8
+ Vila Nova              |               8
+ Bairro dos Coqueiros   |               6
+ Centro                 |               6
+ Chácara Sant'Ana       |               6
+ (bairro nao informado) |               5
+ Vila São José          |               4
+ Setor Universitário    |               3
+(13 linhas)

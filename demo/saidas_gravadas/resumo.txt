@@ -1,0 +1,32 @@
+                      relatorio                       |         periodo         |                                                                                    criterio                                                                                   
+------------------------------------------------------+-------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Instituto Semear - Resumo trimestral de atendimentos | 01/10/2025 a 31/12/2025 | Criterio de contagem (RN-05): atendido no trimestre e o participante com pelo menos um registro de presenca no periodo. Falta e falta justificada nao contam como atendimento.
+(1 linha)
+
+ participantes_atendidos | atendimentos_registrados | registros_de_frequencia | oficinas_com_atendimento | familias_alcancadas
+-------------------------+--------------------------+-------------------------+--------------------------+---------------------
+                     112 |                      175 |                     324 |                       12 |                  77
+(1 linha)
+
+ id_oficina |             oficina              | participantes_atendidos | atendimentos | taxa_presenca_pct
+------------+----------------------------------+-------------------------+--------------+-------------------
+ OF01       | Reforço Escolar - Fundamental I  |                      13 |           14 |              58.3
+ OF02       | Reforço Escolar - Fundamental II |                      19 |           20 |              55.6
+ OF03       | Informática Básica               |                       9 |            9 |              42.9
+ OF04       | Música - Violão                  |                      13 |           13 |              50.0
+ OF05       | Música - Flauta Doce             |                       9 |            9 |              40.9
+ OF06       | Artesanato e Costura             |                       3 |            3 |              21.4
+ OF07       | Horta Comunitária                |                      16 |           18 |              58.1
+ OF08       | Esporte - Futsal                 |                       9 |           11 |              50.0
+ OF09       | Dança                            |                       7 |            7 |              77.8
+ OF10       | Convivência para Idosos          |                      26 |           26 |              81.3
+ OF11       | Oficina de Leitura               |                      31 |           34 |              51.5
+ OF12       | Panificação                      |                      10 |           11 |              52.4
+(12 linhas)
+
+   mes   | participantes_atendidos | atendimentos
+---------+-------------------------+--------------
+ 10/2025 |                      58 |           74
+ 11/2025 |                      54 |           66
+ 12/2025 |                      30 |           35
+(3 linhas)

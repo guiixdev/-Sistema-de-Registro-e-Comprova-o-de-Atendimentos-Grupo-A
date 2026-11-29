@@ -1,0 +1,2 @@
+ERROR:  insert or update on table "frequencia" violates foreign key constraint "fk_frequencia_participante"
+DETAIL:  Key (id_participante)=(P999) is not present in table "participante".

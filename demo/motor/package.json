@@ -1,0 +1,9 @@
+{
+  "name": "sirca-demo-motor",
+  "private": true,
+  "description": "PostgreSQL 16 embutido (PGlite) para a demonstracao da banca quando nao ha servidor PostgreSQL",
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "0.2.17"
+  }
+}

@@ -1,0 +1,29 @@
+    data    |      tipo      |                descricao                |   situacao  |  registrado_por
+------------+----------------+-----------------------------------------+-------------+-----------------
+ 2025-02-03 | oficina        | Dança                                   | presente    | (nao informado)
+ 2025-02-10 | oficina        | Dança                                   | presente    | PR04           
+ 2025-02-13 | oficina        | Música - Flauta Doce                    | presente    | PR04           
+ 2025-03-07 | oficina        | Artesanato e Costura                    | presente    | PR03           
+ 2025-03-18 | oficina        | Reforço Escolar - Fundamental II        | presente    | PR04           
+ 2025-03-20 | oficina        | Música - Violão                         | falta       | PR01           
+ 2025-03-21 | oficina        | Artesanato e Costura                    | falta       | PR09           
+ 2025-03-25 | oficina        | Reforço Escolar - Fundamental II        | falta       | PR02           
+ 2025-04-08 | oficina        | Reforço Escolar - Fundamental II        | presente    | PR09           
+ 2025-04-17 | oficina        | Música - Flauta Doce                    | presente    | PR03           
+ 2025-04-29 | oficina        | Reforço Escolar - Fundamental II        | presente    | PR02           
+ 2025-05-01 | oficina        | Música - Violão                         | justificada | PR02           
+ 2025-05-05 | oficina        | Dança                                   | justificada | PR09           
+ 2025-05-08 | oficina        | Música - Violão                         | presente    | PR04           
+ 2025-06-04 | oficina        | Panificação                             | presente    | PR01           
+ 2025-07-17 | oficina        | Música - Flauta Doce                    | justificada | PR09           
+ 2025-07-24 | oficina        | Música - Violão                         | falta       | PR02           
+ 2025-08-06 | oficina        | Panificação                             | presente    | PR02           
+ 2025-08-07 | oficina        | Convivência para Idosos                 | presente    | PR04           
+ 2025-08-29 | oficina        | Artesanato e Costura                    | presente    | PR01           
+ 2025-09-10 | oficina        | Esporte - Futsal                        | falta       | PR08           
+ 2025-09-11 | oficina        | Convivência para Idosos                 | falta       | PR09           
+ 2025-09-22 | oficina        | Reforço Escolar - Fundamental I         | presente    | PR02           
+ 2025-10-17 | oficina        | Oficina de Leitura                      | falta       | PR01           
+ 2025-11-26 | oficina        | Panificação                             | presente    | PR04           
+ 2026-02-05 | encaminhamento | Cadastro Único - Rede socioassistencial | aguardando  | -              
+(26 linhas)

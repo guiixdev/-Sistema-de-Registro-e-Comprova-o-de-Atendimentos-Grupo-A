@@ -1,0 +1,9 @@
+       tipo       | doacoes | com_valor_informado | valor_estimado_total
+------------------+---------+---------------------+----------------------
+ Vestuário        |       3 |                   3 |              1170.00
+ Material escolar |       6 |                   5 |              1145.90
+ Higiene          |       6 |                   6 |               515.90
+ Brinquedo        |       2 |                   2 |               325.50
+ Dinheiro         |       1 |                   1 |               200.00
+ Alimento         |       2 |                   2 |                51.00
+(6 linhas)

@@ -1,0 +1,31 @@
+RELATORIO DE CARGA - SIRCA / Instituto Semear
+Gerado por componente/src/tratamento.py em 26/11/2026 20:00
+Regra: todo registro lido termina carregado ou rejeitado com motivo (RNF-01).
+
+Oficinas           lidos    12 | carregados    12 | rejeitados    0 | linhas em branco ignoradas 0 | confere
+CadastroFamilias   lidos   141 | carregados   140 | rejeitados    1 | linhas em branco ignoradas 0 | confere
+      QI-01     1  linha de recado digitada no meio dos dados
+Participantes      lidos   225 | carregados   198 | rejeitados   27 | linhas em branco ignoradas 2 | confere
+      QI-05    15  registro duplicado: mesma pessoa ou mesma doacao ja carregada
+      RN-02    12  participante sem familia identificada
+Frequencia         lidos  2240 | carregados  1791 | rejeitados  449 | linhas em branco ignoradas 16 | confere
+      QI-01     1  linha de recado digitada no meio dos dados
+      RF-07   185  participante ou oficina inexistente, nao informado ou nao carregado
+      RN-01   259  marca de presenca sem equivalencia (vazio ou traco)
+      RN-03     4  segundo registro do mesmo participante, oficina e data
+Doacoes            lidos   160 | carregados   152 | rejeitados    8 | linhas em branco ignoradas 0 | confere
+      QI-03     8  data ausente, invalida ou fora do periodo (2024 ate a data da carga)
+doacoes_2026.csv   lidos    62 | carregados     8 | rejeitados   54 | linhas em branco ignoradas 0 | confere
+      QI-03     8  data ausente, invalida ou fora do periodo (2024 ate a data da carga)
+      QI-05    46  registro duplicado: mesma pessoa ou mesma doacao ja carregada
+Encaminhamentos    lidos    95 | carregados    84 | rejeitados   11 | linhas em branco ignoradas 0 | confere
+      QI-03     5  data ausente, invalida ou fora do periodo (2024 ate a data da carga)
+      RF-07     6  participante ou oficina inexistente, nao informado ou nao carregado
+
+Total: lidos 2935 | carregados 2385 | rejeitados 550 | correcoes de valor registradas 4515
+Fechamento lidos = carregados + rejeitados: OK
+
+Conferencia do export do sistema antigo (frequencia_export_sistema_antigo.csv):
+  aba Frequencia: 2239 lancamentos | export: 2239 | iguais apos normalizar data, caixa, acento e espacos: 2239
+  Decisao: o export e uma copia dos mesmos lancamentos; carregar os dois duplicaria a base.
+  A aba Frequencia e a fonte carregada; o export serve de conferencia.

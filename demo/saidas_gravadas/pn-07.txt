@@ -1,0 +1,28 @@
+         orgao          |         situacao         | encaminhamentos
+------------------------+--------------------------+-----------------
+ (orgao nao informado)  | (situacao nao informada) |               5
+ (orgao nao informado)  | atendido                 |               3
+ (orgao nao informado)  | aguardando               |               2
+ (orgao nao informado)  | encaminhado              |               2
+ (orgao nao informado)  | sem retorno              |               1
+ Estado de Goiás        | sem retorno              |               6
+ Estado de Goiás        | aguardando               |               4
+ Estado de Goiás        | encaminhado              |               4
+ Estado de Goiás        | atendido                 |               2
+ Estado de Goiás        | (situacao nao informada) |               1
+ Município              | atendido                 |               4
+ Município              | encaminhado              |               3
+ Município              | (situacao nao informada) |               3
+ Município              | aguardando               |               3
+ Município              | sem retorno              |               2
+ Prefeitura de Ceres    | atendido                 |               7
+ Prefeitura de Ceres    | aguardando               |               5
+ Prefeitura de Ceres    | (situacao nao informada) |               3
+ Prefeitura de Ceres    | sem retorno              |               3
+ Prefeitura de Ceres    | encaminhado              |               1
+ Rede socioassistencial | aguardando               |               6
+ Rede socioassistencial | (situacao nao informada) |               5
+ Rede socioassistencial | atendido                 |               3
+ Rede socioassistencial | encaminhado              |               3
+ Rede socioassistencial | sem retorno              |               3
+(25 linhas)

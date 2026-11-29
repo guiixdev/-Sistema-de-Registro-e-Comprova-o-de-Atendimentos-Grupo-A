@@ -31,3 +31,6 @@ dados/brutos/*.csv
 dados/tratados/*.txt
 dados/tratados/*.json
 componente/medicao/resultados/tmp_*
+
+# demonstracao: dependencia do PostgreSQL embutido (instalada com npm install)
+demo/motor/node_modules/

@@ -1,0 +1,4 @@
+ participantes_atendidos |                                            criterio                                          
+-------------------------+-----------------------------------------------------------------------------------------------
+                     112 | Atendido no trimestre: participante com pelo menos um registro de presenca no periodo (RN-05)
+(1 linha)

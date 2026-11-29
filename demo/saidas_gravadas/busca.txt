@@ -1,0 +1,7 @@
+Por código (RF-04) — dicionário: P186
+   P186 | família F122 | situação ativo
+
+Por início do nome (RF-05) — lista ordenada + busca binária: "cecilia n"
+   P097 | P153
+
+Tempos medidos (mediana de 30 repetições, pior caso): componente/medicao/resultados/resumo.txt
