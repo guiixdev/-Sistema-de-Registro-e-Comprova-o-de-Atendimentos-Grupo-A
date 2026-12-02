@@ -26,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 import time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -102,6 +103,30 @@ def cortar(texto, maximo=22):
     if len(linhas) <= maximo:
         return texto.rstrip()
     return "\n".join(linhas[:maximo]) + CINZA + "\n  ... (%d linhas no total)" % len(linhas) + FIM
+
+
+CIANO = "\033[96m"
+
+
+def _caixa(rotulo, linhas):
+    largura = 76
+    print(CIANO + "  ┌─ " + rotulo + " " + "─" * max(2, largura - len(rotulo) - 5) + FIM)
+    for item in linhas:
+        for i, pedaco in enumerate(textwrap.wrap(item, largura - 6) or [""]):
+            print(CIANO + "  │ " + FIM + ("" if i else "") + pedaco)
+    print(CIANO + "  └" + "─" * (largura - 2) + FIM)
+
+
+def explicar(*linhas):
+    """Caixa com o que a tela vai mostrar e por quê (para quem apresenta e para a banca)."""
+    _caixa("O que estamos mostrando", linhas)
+    print()
+
+
+def como_ler(*linhas):
+    """Caixa com o jeito de ler o resultado que acabou de aparecer."""
+    print()
+    _caixa("Como ler o resultado", linhas)
 
 
 def abrir(caminho):
@@ -321,6 +346,8 @@ ITENS = [
     ("4", "Critério de contagem da RN-05 no resumo trimestral", "critério 5"),
     ("5", "Busca por código e por nome, com gráfico", "critério 4"),
     ("6", "Estudo econômico com fórmulas visíveis", "critério 6"),
+    ("7", "Testes automáticos: 64 do componente e 8 do banco", "pytest e banco/04"),
+    ("8", "Teste ao vivo: você digita, o banco decide", "Matheus"),
 ]
 
 
@@ -345,7 +372,7 @@ def menu(motor, motivo):
     for n, texto, crit in ITENS:
         print("   %s. %-52s %s(%s)%s" % (n, texto, CINZA, crit, FIM))
     try:
-        r = input("\n" + CINZA + "Enter = tudo em sequência  |  1 a 6 = ir direto ao item  |  q = sair" + FIM + " ")
+        r = input("\n" + CINZA + "Enter = tudo em sequência  |  1 a 8 = ir direto ao item  |  q = sair" + FIM + " ")
     except EOFError:
         r = "q"
     return r.strip().lower()
@@ -354,6 +381,11 @@ def menu(motor, motivo):
 def passo_carga(motor):
     titulo("CRITÉRIO 3", "O relatório de carga informa quantos registros foram rejeitados e por qual regra",
            "Luiz (arquiteto de dados)")
+    explicar("O script componente/src/tratamento.py lê a base do caso (a planilha do Instituto e o doacoes_2026.csv), "
+             "padroniza datas, nomes e as 16 marcas de presença e decide, registro por registro, se ele pode entrar no banco.",
+             "Regra RNF-01: nada é descartado em silêncio. Todo registro barrado vai para dados/tratados/rejeicoes.csv "
+             "com o arquivo, a linha, a regra e o motivo. O export do sistema antigo só serve para conferir: são os "
+             "mesmos 2.239 lançamentos da aba Frequência.")
     brutos = os.path.join(RAIZ, "dados", "brutos", "Instituto_Semear_planilhas_operacionais_2024-2026.xlsx")
     if os.path.exists(brutos):
         print(CINZA + "$ python componente/src/tratamento.py" + FIM)
@@ -365,13 +397,20 @@ def passo_carga(motor):
         print(CINZA + "(base bruta fora do repositório: mostrando o relatório gravado)" + FIM)
         texto = gravado("carga")
     print(destacar(texto.split("Conferencia do export")[0].rstrip()))
-    print("\n" + NEGRITO + "Cada registro de fora está em dados/tratados/rejeicoes.csv, com arquivo, linha, regra e motivo." + FIM)
+    como_ler("Cada linha é uma aba ou arquivo da base: lidos = carregados + rejeitados. Logo abaixo vem a regra que "
+             "barrou e quantos registros ela barrou.",
+             "RN-01 = marca vazia ou traço (não dá para saber se foi presença) · RF-07 = participante ou oficina que não "
+             "existe · RN-03 = lançamento repetido · RN-02 = participante sem família · QI-03 = data inválida · "
+             "QI-05 = registro duplicado · QI-01 = linha de recado digitada no meio dos dados.",
+             "A linha verde no fim confere a conta inteira: 2.935 lidos = 2.385 carregados + 550 rejeitados.")
     if motor:
         pausa("Enter = conferir no banco quantas linhas entraram  |  p = próximo item  |  q = menu")
         print(CINZA + "\n-- o que está no banco bate com a coluna 'carregados' do relatório:" + FIM)
         print(motor.sql("SELECT (SELECT COUNT(*) FROM familia) AS familias, (SELECT COUNT(*) FROM participante) "
                         "AS participantes, (SELECT COUNT(*) FROM frequencia) AS frequencias, (SELECT COUNT(*) "
                         "FROM doacao) AS doacoes, (SELECT COUNT(*) FROM encaminhamento) AS encaminhamentos;"))
+        como_ler("Contagem feita direto no banco: é igual à coluna 'carregados' do relatório (as doações somam a "
+                 "planilha e o doacoes_2026.csv: 152 + 8 = 160). O que o relatório diz é o que está no banco.")
     pausa()
 
 
@@ -380,16 +419,51 @@ def passo_recusa(motor):
            "Luiz (arquiteto de dados)")
     sql = ("INSERT INTO frequencia (id_participante, id_oficina, data_encontro, presenca, id_profissional)\n"
            "VALUES ('P999', 'OF01', DATE '2025-10-06', 'presente', 'PR01');")
+    explicar("Vamos tentar gravar a presença do participante P999, que não existe no cadastro.",
+             "Quem tem que impedir é o próprio banco, não o programa: a coluna id_participante da tabela frequencia é "
+             "uma chave estrangeira (fk_frequencia_participante) que só aceita códigos que existem na tabela participante "
+             "(RF-07).")
     print(AMARELO + sql + FIM + "\n")
     print(destacar(motor.sql(sql) if motor else gravado("t1")))
-    print("\n" + NEGRITO + "Quem recusa é o próprio banco (chave estrangeira, RF-07), e nada é gravado." + FIM)
+    como_ler("ERROR = o banco recusou a gravação. A linha DETAIL diz o motivo: a chave (P999) não está na tabela "
+             "participante.",
+             "Como foi recusado, nada foi gravado: a base continua exatamente igual.")
     pausa("Enter = ver os outros testes de recusa (banco/04)  |  p = próximo item  |  q = menu")
     titulo("CRITÉRIO 2 (extra)", "Outras regras que o banco garante sozinho — banco/04_testes_de_aceitacao.sql", "Luiz")
+    explicar("O arquivo banco/04 tenta gravar 7 dados errados e 1 certo. O esperado é o banco recusar os 7 e aceitar "
+             "o último. Cada teste mostra qual mecanismo do banco segura a regra:",
+             "T1 participante inexistente e T2 oficina inexistente → chave estrangeira (RF-07)",
+             "T3 marca \"x\" → CHECK que só aceita presente, falta ou justificada (RN-01)",
+             "T4 mesmo participante, oficina e data → UNIQUE (RN-03)",
+             "T5 presença depois do desligamento → gatilho tg_frequencia_rn04 (RN-04)",
+             "T6 lançamento sem quem lançou → CHECK (RF-10) · T7 participante sem família → NOT NULL (RN-02)",
+             "T8 lançamento correto → entra, com quem lançou e quando (e é desfeito com ROLLBACK)")
     if motor:
         print(destacar(cortar(motor.arquivo("banco/04_testes_de_aceitacao.sql"), 70)))
     else:
         print(destacar(gravado("testes")))
     pausa()
+
+
+EXPLICA_PN = {
+    "PN-01": "Conta os participantes diferentes com pelo menos um \"presente\" entre 01/10 e 31/12/2025 (4º trimestre "
+             "de 2025, o último completo com frequência digitada). Falta e falta justificada não contam (RN-05).",
+    "PN-02": "Para cada oficina, no trimestre: presenças ÷ total de registros × 100. Ordenado da menor para a maior taxa.",
+    "PN-03": "Procura, para cada participante e oficina, três ou mais faltas em encontros seguidos. O SQL numera os "
+             "encontros e as faltas (ROW_NUMBER): quando a diferença entre as duas numerações não muda, as faltas "
+             "são seguidas.",
+    "PN-04": "Conta as famílias com situação ativa, agrupadas por bairro, do bairro com mais famílias para o com menos.",
+    "PN-05": "Junta tudo o que aconteceu com um participante (aqui o P186), em ordem de data: presenças e faltas nas "
+             "oficinas e encaminhamentos, com quem registrou. Para outro participante, basta trocar o código no SQL.",
+    "PN-06": "Ocupação = participantes diferentes com registro na oficina no trimestre ÷ vagas da oficina. Mostra só as "
+             "abaixo de 60%.",
+    "PN-07": "Agrupa os encaminhamentos por órgão de destino e por situação. O que veio sem órgão ou sem situação "
+             "aparece como \"não informado\".",
+    "PN-08": "Soma o valor estimado das doações do trimestre, por tipo de doação.",
+    "PN-09": "Participantes ativos cujo último registro de frequência tem mais de 30 dias, contando a partir do fim do "
+             "período (31/12/2025).",
+    "PN-10": "Atendimentos (registros \"presente\") em cada mês do trimestre, e quantos participantes diferentes.",
+}
 
 
 def passo_perguntas(motor):
@@ -398,6 +472,12 @@ def passo_perguntas(motor):
         cod = nome.split("]")[0].strip("[")
         titulo("CRITÉRIO 1 — pergunta %d de 10" % i, nome.split("] ", 1)[-1], "Gabriel")
         print(CINZA + "-- banco/03_consultas_de_negocio.sql, " + cod + FIM + "\n")
+        if i == 1:
+            explicar("As dez perguntas do Edital (PN-01 a PN-10) são respondidas por consultas escritas em SQL, no "
+                     "arquivo banco/03. Nada é contado à mão: o número sai direto do banco. Aperte s para ver o SQL.",
+                     "Como a consulta funciona: " + EXPLICA_PN.get(cod, ""))
+        else:
+            explicar("Como a consulta funciona: " + EXPLICA_PN.get(cod, ""))
         saida = motor.sql(corpo) if motor else gravado(cod.lower())
         print(cortar(saida))
         r = pausa("Enter = próxima pergunta  |  s = ver o SQL  |  p = pular para o próximo item  |  q = menu")
@@ -413,8 +493,13 @@ def passo_resumo(motor):
         texto = "\n\n".join(motor.sql(corpo) for _, corpo in blocos_sql("banco/05_resumo_trimestral.sql"))
     else:
         texto = gravado("resumo")
+    explicar("O resumo trimestral (banco/05) é o relatório que o Instituto manda para o mantenedor e a Secretaria.",
+             "A RN-05 diz o que conta como atendimento. Para ninguém contar de um jeito diferente, o critério sai "
+             "escrito no próprio relatório, na linha amarela.")
     print(destacar(cortar(texto, 45)))
-    print("\n" + NEGRITO + "O mantenedor e a Secretaria passam a contar do mesmo jeito: a regra está escrita no relatório." + FIM)
+    como_ler("Primeira tabela: o nome do relatório, o período e o critério escrito. Segunda: os totais do trimestre "
+             "(112 atendidos, 175 atendimentos, 12 oficinas, 77 famílias). Terceira: por oficina. Quarta: por mês.",
+             "Os 112 são o mesmo número da PN-01: as duas consultas usam o mesmo critério.")
     pausa()
 
 
@@ -466,12 +551,20 @@ def passo_busca(motor):
             print(AMARELO + "   ninguém com nome começando assim" + FIM)
         print(VERDE + "   tempo: %.6f ms" % t_bin + FIM)
 
+    explicar("O componente em Python acha um participante de dois jeitos:",
+             "Pelo código (RF-04): um dicionário, que vai direto na chave P186, sem olhar os outros.",
+             "Pelo começo do nome (RF-05): uma lista ordenada pelo nome com busca binária, que olha o meio da lista e "
+             "descarta a metade que não serve, até achar. Precisa de ordem porque a busca é pelo começo do nome.")
     por_cod("P186")
     print()
     por_prefixo("cecilia n")
     print("\n" + NEGRITO + "Com 198 participantes tudo é instantâneo; a diferença aparece quando a base cresce:" + FIM)
     print("   com 100 mil registros, o índice responde milhares de vezes mais rápido que a busca sequencial,")
     print("   e a binária precisa de 17 comparações contra 100 mil da linear.")
+    como_ler("Os tempos estão em milissegundos (ms). A linha cinza é a mesma busca olhando a lista inteira, um por um: "
+             "dá para comparar com a do dicionário.",
+             "No gráfico (abre sozinho), o eixo de baixo é o tamanho da base e o da esquerda é o tempo: a linha da busca "
+             "sequencial sobe junto com a base, e a do índice fica parada embaixo. Medição: 30 repetições de cada busca.")
     abrir(os.path.join(RAIZ, "componente", "medicao", "resultados", "grafico_escala.png"))
     while True:
         r = pausa("Outra busca? digite um código (ex.: P050) ou o começo de um nome  |  Enter = seguir  |  q = menu")
@@ -494,15 +587,149 @@ def passo_estudo(motor):
               ("Investimento", "R$ 2.394,00", "aba 4: =SUM(E5:E8)"),
               ("VPL em 24 meses, a 1% ao mês", "R$ 2.851,70", "aba 6: =NPV(C4;F6:F29)+F5"),
               ("Prazo de retorno", "10 meses", "aba 6")]
+    explicar("O estudo responde se a solução vale o que custa, com os números da planilha-modelo oficial (E3.5).",
+             "Hoje o Instituto gasta cerca de 60 horas por mês com planilhas e somas. Considerando que o SIRCA elimina "
+             "só metade disso (a digitação continua), o benefício paga o investimento em 10 meses.")
     for a, b, c in linhas:
         print("   %-46s %s%-36s%s %s" % (a, VERDE + NEGRITO, b, FIM, CINZA + c + FIM))
     abrir(os.path.join(RAIZ, "documentos", "ciclo-3", "E3.5_estudo_quantitativo_e_economico.xlsx"))
-    print("\n" + NEGRITO + "Na planilha: mostrar a aba 1 (horas), a aba 2 (projeção) e a aba 6 (payback), clicando nas células." + FIM)
+    como_ler("A coluna da direita diz em que aba e com qual fórmula cada número aparece na planilha (que abre sozinha).",
+             "Na planilha: aba 1, clicar no total de horas para mostrar =SUM(D20:D23); aba 2, a projeção de "
+             "participantes; aba 6, o VPL (=NPV) e o mês em que o acumulado fica positivo: o 10º.",
+             "VPL positivo = a solução gera mais valor do que custa, mesmo descontando 1% ao mês.")
     pausa()
 
 
+def python_com_pytest():
+    """Procura um Python com pytest: primeiro o .venv do repositório, depois o que está rodando a demo."""
+    candidatos = [os.path.join(RAIZ, ".venv", "bin", "python"), os.path.join(RAIZ, ".venv", "Scripts", "python.exe"),
+                  sys.executable]
+    for py in candidatos:
+        if os.path.exists(py):
+            r = subprocess.run([py, "-c", "import pytest"], capture_output=True)
+            if r.returncode == 0:
+                return py
+    return None
+
+
+def passo_testes(motor):
+    titulo("TESTES AUTOMÁTICOS", "64 testes do componente (pytest) e 8 testes de aceitação do banco (banco/04)",
+           "Guilherme (componente) e Luiz (banco)")
+    explicar("Teste automático é um pedaço de código que roda uma função com um exemplo e confere se a resposta é a "
+             "esperada. O pytest roda todos de uma vez e diz quantos passaram.",
+             "Os 64 testes conferem a busca e a ordenação, a limpeza da base, a pilha e a fila, a fila com prioridade, "
+             "o índice, o desfazer/refazer e as dez perguntas (com os mesmos números do SQL).")
+    py = python_com_pytest()
+    print(CINZA + "$ python -m pytest -v componente/testes" + FIM)
+    if py:
+        r = subprocess.run([py, "-m", "pytest", "-v", "--color=no", "-p", "no:cacheprovider", "componente/testes"],
+                           capture_output=True, text=True, cwd=RAIZ)
+        saida = r.stdout + r.stderr
+    else:
+        print(AMARELO + "(pytest não instalado neste computador: mostrando a execução gravada."
+              " Para instalar: python -m pip install pytest)" + FIM)
+        saida = gravado("pytest")
+    por_arquivo = {}
+    for linha in saida.splitlines():
+        m = re.match(r"(\S+\.py)::\S+ (PASSED|FAILED|ERROR)", linha)
+        if m:
+            nome = os.path.basename(m.group(1))
+            ok, falhou = por_arquivo.get(nome, (0, 0))
+            por_arquivo[nome] = (ok + (m.group(2) == "PASSED"), falhou + (m.group(2) != "PASSED"))
+    for nome, (ok, falhou) in por_arquivo.items():
+        cor = VERDE if not falhou else VERMELHO
+        print("   %-28s %s%3d passaram%s%s" % (nome, cor, ok, FIM, (VERMELHO + "  %d falharam" % falhou + FIM) if falhou else ""))
+    final = [l for l in saida.splitlines() if re.search(r"\d+ (passed|failed)", l)]
+    if final:
+        print("\n" + (VERDE if "failed" not in final[-1] else VERMELHO) + NEGRITO + final[-1].strip("= ") + FIM)
+    como_ler("Cada linha é um arquivo de testes e quantos passaram. \"64 passed\" = todos passaram, nenhum falhou. "
+             "Aperte v para ver o nome de cada um dos 64.")
+    r = pausa("Enter = rodar os testes do banco (banco/04)  |  v = ver a lista dos 64 testes  |  q = menu")
+    if r == "v":
+        print("\n" + cortar("\n".join(l for l in saida.splitlines() if "::" in l), 70))
+        pausa("Enter = rodar os testes do banco (banco/04)  |  q = menu")
+    titulo("TESTES AUTOMÁTICOS (banco)", "banco/04_testes_de_aceitacao.sql: 7 dados errados recusados e 1 lançamento certo aceito",
+           "Luiz (arquiteto de dados)")
+    explicar("Agora os testes do banco: cada um tenta gravar um dado que viola uma regra. Passar, aqui, é o banco "
+             "dizer ERROR (recusar). O último (T8) é o controle: um lançamento certo, que tem que entrar.")
+    if motor:
+        print(destacar(cortar(motor.arquivo("banco/04_testes_de_aceitacao.sql"), 70)))
+    else:
+        print(destacar(gravado("testes")))
+    pausa()
+
+
+MOTIVO = [("fk_frequencia_participante", "o participante %(p)s não existe no cadastro (RF-07)"),
+          ("fk_frequencia_oficina", "a oficina %(o)s não existe (RF-07)"),
+          ("ck_frequencia_presenca", "a marca \"%(m)s\" não é presente, falta nem justificada (RN-01)"),
+          ("uq_frequencia", "já existe lançamento de %(p)s na %(o)s nessa data (RN-03)"),
+          ("RN-04", "o participante %(p)s estava desligado nessa data (RN-04)"),
+          ("value too long", "o texto digitado é maior do que a coluna aceita")]
+
+
+def _limpo(texto, padrao):
+    texto = texto.strip()
+    return texto if re.fullmatch(padrao, texto) else None
+
+
+def passo_teste_final(motor):
+    titulo("TESTE AO VIVO", "Você digita um lançamento de presença e o banco decide se aceita", "Matheus")
+    explicar("Como funciona: você digita o código do participante, a oficina e a marca. O programa monta o comando "
+             "INSERT e manda para o PostgreSQL, como faria a tela de lançamento do educador.",
+             "Quem decide é o banco, pelas regras que estão nele: o participante e a oficina precisam existir (RF-07), "
+             "a marca precisa ser presente, falta ou justificada (RN-01) e não pode repetir participante, oficina e "
+             "data (RN-03).",
+             "O teste roda entre BEGIN e ROLLBACK: se for aceito, a gravação é desfeita no final e a base não muda.",
+             "Sugestões: P002 + OF01 + presente (deve aceitar) · P999 (não existe) · marca P ou x (inválida: as marcas "
+             "antigas só são convertidas na carga, o banco aceita só as três palavras).")
+    if motor is None and not os.path.exists(os.path.join(RAIZ, "dados", "tratados", "participante.csv")):
+        print(AMARELO + "Sem banco e sem a base tratada neste computador: o teste ao vivo não tem onde rodar." + FIM)
+        pausa()
+        return
+    while True:
+        try:
+            p = input(NEGRITO + "Código do participante " + FIM + CINZA + "[Enter = P002]: " + FIM).strip().upper() or "P002"
+            o = input(NEGRITO + "Oficina (OF01 a OF12) " + FIM + CINZA + "[Enter = OF01]: " + FIM).strip().upper() or "OF01"
+            m = input(NEGRITO + "Marca (presente, falta ou justificada) " + FIM + CINZA + "[Enter = presente]: " + FIM).strip().lower() or "presente"
+        except EOFError:
+            p, o, m = "P002", "OF01", "presente"
+        p, o, m = _limpo(p, r"[A-Z0-9]{1,10}"), _limpo(o, r"[A-Z0-9]{1,10}"), _limpo(m, r"[a-zà-ú0-9 \-]{1,20}")
+        if not (p and o and m):
+            print(AMARELO + "Use só letras e números (ex.: P002, OF01, presente)." + FIM)
+            continue
+        sql = ("BEGIN;\nINSERT INTO frequencia (id_participante, id_oficina, data_encontro, presenca, id_profissional)\n"
+               "VALUES ('%s', '%s', DATE '2025-12-22', '%s', 'PR01');\nROLLBACK;" % (p, o, m))
+        print("\n" + AMARELO + sql + FIM + "\n")
+        if motor:
+            saida = motor.sql(sql)
+            print(destacar(saida))
+            erro = "ERROR" in saida
+        else:
+            import csv as _csv
+            def existe(arq, campo, valor):
+                with open(os.path.join(RAIZ, "dados", "tratados", arq), encoding="utf-8") as fh:
+                    return any(r[campo] == valor for r in _csv.DictReader(fh))
+            saida = ""
+            if not existe("participante.csv", "id_participante", p):
+                saida = "fk_frequencia_participante"
+            elif not existe("oficina.csv", "id_oficina", o):
+                saida = "fk_frequencia_oficina"
+            elif m not in ("presente", "falta", "justificada"):
+                saida = "ck_frequencia_presenca"
+            erro = bool(saida)
+            print(CINZA + "(sem banco agora: a mesma conferência feita com a base tratada)" + FIM)
+        if erro:
+            motivo = next((t % {"p": p, "o": o, "m": m} for chave, t in MOTIVO if chave in saida), "uma regra do banco foi violada")
+            print("\n" + VERMELHO + NEGRITO + "RECUSADO" + FIM + ": " + motivo + ". Nada foi gravado.")
+        else:
+            print("\n" + VERDE + NEGRITO + "ACEITO" + FIM + ": o lançamento passou por todas as regras do banco "
+                  "(e foi desfeito pelo ROLLBACK, a base não mudou).")
+        r = pausa("Enter = testar outro lançamento  |  p = terminar o teste  |  q = menu")
+        print()
+
+
 def encerramento():
-    titulo("FIM DA DEMONSTRAÇÃO", "Os seis critérios de aceitação foram mostrados", "Matheus")
+    titulo("FIM DA DEMONSTRAÇÃO", "Os seis critérios de aceitação e os testes automáticos foram mostrados", "Matheus")
     print("   Próximo passo: validação da especificação com o docente no papel de cliente")
     print("   (Instrumento de Validação, seções 4 a 6).\n")
     print(CINZA + "   Obrigado!" + FIM)
@@ -532,7 +759,7 @@ def preparar():
 
 
 ACOES = {"1": passo_carga, "2": passo_recusa, "3": passo_perguntas, "4": passo_resumo, "5": passo_busca,
-         "6": passo_estudo}
+         "6": passo_estudo, "7": passo_testes, "8": passo_teste_final}
 
 
 def main():
@@ -552,7 +779,7 @@ def main():
                     pass
                 continue
             try:
-                for n in "123456":
+                for n in "12345678":
                     try:
                         ACOES[n](motor)
                     except Pular:

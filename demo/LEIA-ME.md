@@ -10,11 +10,12 @@ Mostra, em sequência e com um comando só, os seis critérios de aceitação do
 | Windows | dois cliques em `demo\rodar_demo.bat` |
 | Qualquer um | na raiz do repositório: `python demo/demo_banca.py` |
 
-Opções: `--gravado` força as saídas gravadas; `--preparar` roda o tratamento e cria/carrega o banco no PostgreSQL antes de começar.
+Opções: `--gravado` força as saídas gravadas (também em `banca.py`); `--preparar` roda o tratamento e cria/carrega o banco no PostgreSQL antes de começar.
 
 ## O que aparece
 
-Um menu com os seis itens. **Enter** roda tudo em sequência; **1 a 6** vai direto a um item (útil quando a banca pede para repetir algo); **q** sai.
+Um menu com oito itens. **Enter** roda tudo em sequência; **1 a 8** vai direto a um item (útil quando a banca pede para repetir algo); **q** sai.
+Cada tela traz uma caixa **"O que estamos mostrando"** (o que o passo faz e por quê) e outra **"Como ler o resultado"**.
 Dentro de cada item: Enter avança, `p` pula para o próximo, `q` volta ao menu. Nas perguntas de negócio, `s` mostra o SQL da pergunta.
 Na busca, dá para digitar outro código (ex.: `P050`) ou o começo de um nome que a banca pedir.
 
@@ -26,6 +27,12 @@ Na busca, dá para digitar outro código (ex.: `P050`) ou o começo de um nome q
 | 4 | 5. Critério da RN-05 no relatório trimestral | Gabriel | roda `banco/05` |
 | 5 | 4. Busca por código e por nome, com gráfico | Guilherme | usa o componente (índice e busca binária) e abre `grafico_escala.png` |
 | 6 | 6. Estudo econômico com fórmulas | Guilherme | mostra os números e abre a planilha E3.5 |
+| 7 | Testes automáticos | Guilherme e Luiz | roda os 64 testes do componente (pytest) e os 8 do banco (`banco/04`) |
+| 8 | Teste ao vivo | Matheus | quem apresenta digita participante, oficina e marca; o banco aceita ou recusa e o motivo aparece em português. Roda entre `BEGIN` e `ROLLBACK`: nada fica gravado |
+
+Teste ao vivo, sugestões: `P002`, `OF01`, `presente` → aceito; `P999` → recusado (participante não existe, RF-07); marca `x` → recusado (RN-01).
+
+Versão resumida, uma linha por critério: `python demo/banca.py`. Lista de todos os testes, com o que cada um confere: `demo/TESTES_DA_APRESENTACAO.pdf`.
 
 ## De onde vem o banco
 
